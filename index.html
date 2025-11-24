@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Math Tycoon: Fase E & F</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Background Pattern: Graph Paper */
+        .bg-graph-paper {
+            background-color: #f8fafc;
+            background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Specific Theme Colors */
+        .theme-fase-e { background-color: #ecfccb; }
+        .theme-fase-f { background-color: #e0e7ff; }
+
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+
+        /* Image Placeholder Style */
+        .scenario-img {
+            object-fit: cover;
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid #e2e8f0;
+        }
+
+    </style>
+</head>
+<body class="bg-graph-paper min-h-screen flex flex-col items-center justify-center">
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="w-full max-w-5xl p-6 fade-in">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-800 mb-2 tracking-tight">SMK MATH <span class="text-indigo-600">TYCOON</span></h1>
+            <p class="text-lg text-slate-600">Simulasi Bisnis dengan Matematika Kontekstual & Visual</p>
+        </div>
+
+        <!-- Identity Input Form -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg max-w-2xl mx-auto mb-8 border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-700 mb-4 text-center">Identitas Pemain</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Nama Siswa</label>
+                    <input type="text" id="input-student" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none font-mono" placeholder="Nama Lengkap">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Nama Guru Mapel</label>
+                    <input type="text" id="input-teacher" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none font-mono" placeholder="Nama Guru Matematika">
+                </div>
+            </div>
+            <p id="input-error" class="text-red-500 text-sm mt-2 hidden text-center">Harap lengkapi data terlebih dahulu!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Card Fase E (Kelas X) -->
+            <div onclick="tryStartGame('faseE')" class="cursor-pointer group relative bg-white rounded-2xl shadow-xl overflow-hidden card-hover border-b-8 border-lime-500 transition-all">
+                <div class="h-36 bg-lime-600 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://placehold.co/600x400/65a30d/ecfccb?text=UMKM+Logistik+%26+Ritel&font=roboto" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay">
+                    <i class="fas fa-store text-6xl text-white z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg"></i>
+                    <div class="absolute text-lime-300 text-9xl opacity-20 font-bold -bottom-4 -right-4">X</div>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold text-lime-700 mb-1">Fase E (Kelas X)</h2>
+                    <p class="text-xs font-bold text-lime-600 uppercase mb-3 tracking-wide">Start-up & UMKM</p>
+                    <p class="text-slate-600 text-sm">Kelola toko ritel & gudang.<br>
+                    <ul class="list-disc list-inside text-xs text-slate-500 mt-2 space-y-1">
+                        <li>Bunga Majemuk & Barisan Deret</li>
+                        <li>Sistem Persamaan Linear (SPLDV)</li>
+                        <li>Geometri Bangun Ruang</li>
+                        <li>Statistik & Peluang Dasar</li>
+                    </ul>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card Fase F (Kelas XI-XII) -->
+            <div onclick="tryStartGame('faseF')" class="cursor-pointer group relative bg-white rounded-2xl shadow-xl overflow-hidden card-hover border-b-8 border-indigo-500 transition-all">
+                <div class="h-36 bg-indigo-600 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://placehold.co/600x400/4f46e5/e0e7ff?text=Konstruksi+%26+Teknik&font=roboto" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay">
+                    <i class="fas fa-helmet-safety text-6xl text-white z-10 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg"></i>
+                    <div class="absolute text-indigo-300 text-9xl opacity-20 font-bold -bottom-4 -right-4">XI</div>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold text-indigo-700 mb-1">Fase F (Kelas XI-XII)</h2>
+                    <p class="text-xs font-bold text-indigo-600 uppercase mb-3 tracking-wide">Konsultan Teknik</p>
+                    <p class="text-slate-600 text-sm">Proyek konstruksi & analisis data.<br>
+                    <ul class="list-disc list-inside text-xs text-slate-500 mt-2 space-y-1">
+                        <li>Trigonometri & Vektor</li>
+                        <li>Fungsi, Limit & Turunan</li>
+                        <li>Logika Matematika</li>
+                        <li>Statistik Inferensial</li>
+                    </ul>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME UI -->
+    <div id="game-ui" class="hidden w-full max-w-3xl p-4 fade-in">
+        <!-- Top Navigation -->
+        <div class="flex justify-between mb-4 sticky top-2 z-20">
+            <button onclick="goHome()" class="bg-white/90 backdrop-blur text-slate-700 px-4 py-2 rounded-lg shadow hover:bg-slate-100 text-sm font-semibold border border-slate-200">
+                <i class="fas fa-home mr-2"></i>Beranda
+            </button>
+            <div class="bg-slate-800 text-white px-5 py-2 rounded-lg text-sm font-bold shadow flex items-center font-mono border-2 border-slate-600">
+                <i class="fas fa-wallet mr-2 text-yellow-400"></i> <span id="score-display">Rp 0</span>
+            </div>
+        </div>
+
+        <!-- Header Stats -->
+        <div class="bg-white rounded-xl shadow-md p-4 mb-6 flex items-center gap-4 border border-slate-200">
+            <div id="avatar-icon" class="w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl shadow-inner"></div>
+            <div class="flex-grow">
+                <h3 id="business-name" class="font-bold text-slate-800 text-xl">Nama Bisnis</h3>
+                <div class="flex justify-between items-center mt-1">
+                    <span id="aspect-badge" class="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-300">Topik</span>
+                    <p class="text-xs text-slate-400 font-mono">Soal <span id="question-counter">1/7</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-2 mb-6">
+            <div id="progress-bar" class="bg-slate-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Scenario Card -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden relative">
+            <div class="p-6 md:p-8">
+                <!-- Image Container -->
+                <div id="image-container" class="mb-4">
+                    <img id="scenario-image" src="" alt="Ilustrasi Soal" class="scenario-img shadow-sm">
+                </div>
+
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-12 h-12 bg-slate-100 rounded-full flex-shrink-0 flex items-center justify-center border border-slate-200 mt-1">
+                        <i class="fas fa-user-tie text-slate-400 text-xl"></i>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl rounded-tl-none border border-slate-200 flex-grow relative shadow-sm">
+                        <div class="absolute w-3 h-3 bg-slate-50 border-l border-t border-slate-200 transform -rotate-45 -left-1.5 top-4"></div>
+                        <p id="scenario-text" class="text-slate-800 text-lg leading-relaxed font-medium">Loading...</p>
+                    </div>
+                </div>
+
+                <div id="options-container" class="space-y-3">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedback-modal" class="fixed inset-0 bg-slate-900 bg-opacity-80 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl transform transition-all scale-100 relative text-center border-t-8 border-transparent overflow-y-auto max-h-[90vh]">
+            <div id="feedback-icon" class="w-20 h-20 rounded-full mx-auto -mt-16 mb-4 flex items-center justify-center border-4 border-white shadow-lg text-4xl"></div>
+            
+            <h3 id="feedback-title" class="text-2xl font-bold mb-2 text-slate-800">Jawaban</h3>
+            
+            <!-- Rumus Box -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4 text-left rounded-r-lg">
+                <p class="text-xs font-bold text-yellow-700 uppercase mb-1">Konsep / Rumus:</p>
+                <p id="feedback-formula" class="font-mono text-sm text-slate-800 font-bold">...</p>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6 text-left">
+                <p id="feedback-explanation" class="text-slate-700 text-sm leading-relaxed"></p>
+            </div>
+
+            <button onclick="nextQuestion()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-transform hover:-translate-y-1 w-full flex items-center justify-center gap-2">
+                <span>Lanjut Soal Berikutnya</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="hidden w-full max-w-2xl p-6 fade-in text-center pb-20">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 relative overflow-hidden border border-slate-100">
+            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-lime-500 to-indigo-500"></div>
+            
+            <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-calculator text-yellow-600 text-5xl animate-pulse"></i>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Laporan Kinerja Bisnis</h2>
+            <p class="text-slate-500 mb-8">Simulasi Matematika Terapan SMK</p>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">CEO / Siswa</p>
+                    <p id="result-student" class="font-bold text-slate-800 text-lg truncate font-mono mt-1">-</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                    <p class="text-xs text-green-600 uppercase font-bold tracking-wider">Keuntungan Bersih</p>
+                    <p id="final-score" class="font-bold text-green-700 text-lg font-mono mt-1">-</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-5 mb-8 border border-slate-200">
+                <p class="text-sm text-slate-500 mb-2">Predikat Kompetensi:</p>
+                <div id="final-rating" class="text-xl font-bold mb-2"></div>
+                <p id="result-message" class="text-sm text-slate-600 italic">"Pesan..."</p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button id="btn-download" onclick="generateCertificate()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform hover:-translate-y-1 flex items-center justify-center">
+                    <i class="fas fa-award mr-2"></i> Cetak Sertifikat Kompetensi
+                </button>
+                <button onclick="goHome()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-lg shadow transition-colors">
+                    <i class="fas fa-undo mr-2"></i> Kembali ke Menu Utama
+                </button>
+            </div>
+            
+            <canvas id="certificateCanvas" width="800" height="600" class="hidden"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SOAL MATEMATIKA SMK (DENGAN GAMBAR & RUMUS) ---
+        
+        const gameData = {
+            faseE: {
+                themeColor: 'lime',
+                businessName: 'Toko & Gudang "Logistik Jaya"',
+                icon: 'fa-boxes-stacked',
+                bgClass: 'theme-fase-e',
+                avatarBg: 'bg-lime-600',
+                questions: [
+                    {
+                        aspect: "Bilangan (Bunga Majemuk)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Grafik+Pertumbuhan+Uang+Bunga+Majemuk&font=roboto",
+                        scenario: "Kita butuh modal tambahan. Bank menawarkan pinjaman <b>Rp 10.000.000</b> dengan bunga majemuk <b>10% per tahun</b>. Berapa total yang harus kita kembalikan setelah <b>2 tahun</b>?",
+                        options: [
+                            "Rp 12.000.000 (10jt + 1jt + 1jt)",
+                            "Rp 12.100.000 (Bunga berbunga)",
+                            "Rp 11.000.000",
+                            "Rp 15.000.000"
+                        ],
+                        correct: 1,
+                        formula: "Mn = M0 (1 + i)ⁿ",
+                        explanation: "Tahun 1: 10jt + (10% x 10jt) = 11jt. <br>Tahun 2: 11jt + (10% x 11jt) = 11jt + 1,1jt = <b>Rp 12.100.000</b>.<br>Bunga majemuk artinya bunga tahun lalu ikut berbunga lagi.",
+                        money: 200000
+                    },
+                    {
+                        aspect: "Barisan Aritmatika",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Diagram+Peningkatan+Produksi+Barang&font=roboto",
+                        scenario: "Kita menargetkan kenaikan produksi. Bulan ke-1 produksi <b>500 unit</b>. Kita ingin setiap bulan naik tetap <b>50 unit</b>. Berapa produksi pada <b>bulan ke-6</b>?",
+                        options: [
+                            "750 unit",
+                            "800 unit",
+                            "700 unit",
+                            "3000 unit"
+                        ],
+                        correct: 0,
+                        formula: "Un = a + (n - 1)b",
+                        explanation: "Diketahui: a (awal) = 500, b (beda) = 50, n = 6.<br>U6 = 500 + (6-1)50 <br>U6 = 500 + 250 = <b>750 unit</b>.",
+                        money: 150000
+                    },
+                    {
+                        aspect: "Sistem Persamaan Linear (SPLDV)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Paket+A:+2+Ban+1+Aki+%7C+Paket+B:+1+Ban+1+Aki&font=roboto",
+                        scenario: "Di gudang, harga <b>2 Ban + 1 Aki = Rp 2.500.000</b>. Sedangkan harga <b>1 Ban + 1 Aki = Rp 1.500.000</b>. Berapa harga <b>1 Ban</b>?",
+                        options: [
+                            "Rp 1.000.000",
+                            "Rp 500.000",
+                            "Rp 1.500.000",
+                            "Rp 750.000"
+                        ],
+                        correct: 0,
+                        formula: "Eliminasi: (2x + y) - (x + y)",
+                        explanation: "Kurangi Persamaan 1 dengan Persamaan 2:<br>(2 Ban + 1 Aki) - (1 Ban + 1 Aki) = 2.5jt - 1.5jt<br><b>1 Ban = Rp 1.000.000</b>.",
+                        money: 300000
+                    },
+                    {
+                        aspect: "Geometri (Luas Permukaan)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Jaring-Jaring+Kubus+(Sisi=10cm)&font=roboto",
+                        scenario: "Kita dapat pesanan mengemas produk dalam kotak kubus dengan sisi <b>10 cm</b>. Berapa luas karton minimal yang dibutuhkan untuk membuat 1 kotak?",
+                        options: [
+                            "100 cm²",
+                            "600 cm²",
+                            "1000 cm²",
+                            "400 cm²"
+                        ],
+                        correct: 1,
+                        formula: "Luas Kubus = 6 x s²",
+                        explanation: "Kubus memiliki 6 sisi persegi.<br>Luas = 6 x (10 x 10) = 6 x 100 = <b>600 cm²</b>.",
+                        money: 100000
+                    },
+                    {
+                        aspect: "Peluang (Probabilitas)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Tumpukan+100+Barang+(5+Cacat)&font=roboto",
+                        scenario: "Dari <b>100 barang</b> di gudang, ada <b>5 yang cacat</b>. Jika pelanggan mengambil 1 barang secara acak, berapa peluang dia dapat <b>barang bagus</b>?",
+                        options: [
+                            "5/100 (0,05)",
+                            "95/100 (0,95)",
+                            "50/100 (0,5)",
+                            "100/5 (20)"
+                        ],
+                        correct: 1,
+                        formula: "P(A) = n(A) / n(S)",
+                        explanation: "Jumlah Bagus = Total - Cacat = 100 - 5 = 95.<br>Peluang Bagus = 95 / 100 = <b>0,95</b>.",
+                        money: 120000
+                    },
+                    {
+                        aspect: "Eksponen (Pertumbuhan)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Ilustrasi+Virus+Membelah+Diri&font=roboto",
+                        scenario: "Virus komputer menggandakan diri setiap menit (2 pangkat n). Jika sekarang ada 1 virus, berapa banyak virus setelah <b>5 menit</b>?",
+                        options: [
+                            "10 virus",
+                            "25 virus",
+                            "32 virus",
+                            "64 virus"
+                        ],
+                        correct: 2,
+                        formula: "Un = a . rⁿ",
+                        explanation: "Pola: 1, 2, 4, 8, 16, 32...<br>Atau 2⁵ = 2 x 2 x 2 x 2 x 2 = <b>32 virus</b>.",
+                        money: 250000
+                    },
+                    {
+                        aspect: "Statistik Dasar (Mean)",
+                        imgUrl: "https://placehold.co/600x200/ecfccb/365314?text=Grafik+Batang+Penjualan+Mingguan&font=roboto",
+                        scenario: "Penjualan: Senin (10), Selasa (12), Rabu (8), Kamis (14), Jumat (16). Berapa <b>rata-rata</b> penjualan per hari?",
+                        options: [
+                            "10 unit",
+                            "12 unit",
+                            "14 unit",
+                            "60 unit"
+                        ],
+                        correct: 1,
+                        formula: "Mean = Σx / n",
+                        explanation: "Total = 10+12+8+14+16 = 60.<br>Rata-rata = 60 / 5 hari = <b>12 unit</b>.",
+                        money: 200000
+                    }
+                ]
+            },
+            faseF: {
+                themeColor: 'indigo',
+                businessName: 'Konsultan Teknik "Sigma Karya"',
+                icon: 'fa-helmet-safety',
+                bgClass: 'theme-fase-f',
+                avatarBg: 'bg-indigo-600',
+                questions: [
+                    {
+                        aspect: "Trigonometri (Konstruksi)",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Segitiga+Siku-siku:+Sudut+30+Derajat&font=roboto",
+                        scenario: "Klien ingin membangun jalan landai (ramp). Tinggi lantai <b>1 meter</b>, sudut kemiringan <b>30°</b>. Berapa panjang lintasan miringnya?",
+                        options: [
+                            "1 meter",
+                            "2 meter",
+                            "1,5 meter",
+                            "0,5 meter"
+                        ],
+                        correct: 1,
+                        formula: "Sin θ = Depan / Miring",
+                        explanation: "Sin 30° = 1/2.<br>1/2 = 1 / Miring.<br>Miring = 1 x 2 = <b>2 meter</b>.",
+                        money: 400000
+                    },
+                    {
+                        aspect: "Turunan (Optimalisasi)",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Grafik+Parabola+Keuntungan+Maksimum&font=roboto",
+                        scenario: "Fungsi keuntungan: <b>f(x) = 100x - x²</b>. Untuk keuntungan maksimum, kita harus produksi berapa unit? (Cari titik puncak)",
+                        options: [
+                            "100 juta unit",
+                            "50 juta unit",
+                            "10 juta unit",
+                            "25 juta unit"
+                        ],
+                        correct: 1,
+                        formula: "Syarat Maksimum: f'(x) = 0",
+                        explanation: "Turunan dari 100x - x² adalah <b>100 - 2x</b>.<br>100 - 2x = 0<br>2x = 100 -> <b>x = 50</b>.",
+                        money: 500000
+                    },
+                    {
+                        aspect: "Vektor (Gaya)",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Diagram+Vektor+Gaya+Tarik&font=roboto",
+                        scenario: "Mobil A menarik ke <b>Utara</b>, Mobil B menarik ke <b>Timur</b> dengan gaya sama besar. Ke arah mana truk bergerak?",
+                        options: [
+                            "Timur Laut (45°)",
+                            "Barat Laut",
+                            "Tetap diam",
+                            "Ke Selatan"
+                        ],
+                        correct: 0,
+                        formula: "Resultan Vektor",
+                        explanation: "Vektor arah Utara dan Timur yang sama besar membentuk sudut siku-siku. Resultannya membagi sudut tepat di tengah, yaitu <b>Timur Laut (45°)</b>.",
+                        money: 250000
+                    },
+                    {
+                        aspect: "Statistika (Simpangan Baku)",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Kurva+Sebaran+Data+Normal&font=roboto",
+                        scenario: "Klien bertanya, 'Mesin A produksinya stabil, Mesin B kadang banyak kadang sedikit'. Indikator statistik apa untuk membuktikannya?",
+                        options: [
+                            "Mean (Rata-rata)",
+                            "Modus (Nilai terbanyak)",
+                            "Standar Deviasi (Simpangan Baku)",
+                            "Median (Nilai tengah)"
+                        ],
+                        correct: 2,
+                        formula: "Konsep Dispersi Data",
+                        explanation: "<b>Simpangan Baku</b> mengukur seberapa jauh data menyebar dari rata-rata. Semakin kecil nilainya, semakin stabil/konsisten kinerjanya.",
+                        money: 300000
+                    },
+                    {
+                        aspect: "Komposisi Fungsi",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Diagram+Mesin+A+ke+Mesin+B&font=roboto",
+                        scenario: "Mesin A: <b>f(x) = 2x</b>. Mesin B: <b>g(x) = x + 5</b>. Jika bahan baku <b>10</b> masuk ke A lalu ke B, berapa hasilnya?",
+                        options: [
+                            "25",
+                            "15",
+                            "30",
+                            "20"
+                        ],
+                        correct: 0,
+                        formula: "(g o f)(x) = g(f(x))",
+                        explanation: "Masuk Mesin A: f(10) = 2(10) = 20.<br>Masuk Mesin B: g(20) = 20 + 5 = <b>25</b>.",
+                        money: 200000
+                    },
+                    {
+                        aspect: "Logika Matematika",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Alur+Logika+Jika...Maka...&font=roboto",
+                        scenario: "'JIKA proyek selesai tepat waktu, MAKA klien memberi bonus'. Ternyata <b>Klien TIDAK memberi bonus</b>. Kesimpulannya?",
+                        options: [
+                            "Proyek selesai tepat waktu.",
+                            "Proyek TIDAK selesai tepat waktu.",
+                            "Klien lupa.",
+                            "Tidak dapat disimpulkan."
+                        ],
+                        correct: 1,
+                        formula: "Modus Tollens: P -> Q, ~Q maka ~P",
+                        explanation: "P = Selesai, Q = Bonus.<br>Premis mengatakan ~Q (Tidak Bonus), maka kesimpulannya harus <b>~P (Tidak Selesai)</b>.",
+                        money: 150000
+                    },
+                    {
+                        aspect: "Integral (Luas Daerah)",
+                        imgUrl: "https://placehold.co/600x200/e0e7ff/312e81?text=Grafik+Luas+Area+di+Bawah+Kurva&font=roboto",
+                        scenario: "Kita perlu menghitung luas tanah yang dibatasi sungai melengkung. Konsep matematika apa yang paling tepat?",
+                        options: [
+                            "Turunan (Diferensial)",
+                            "Integral Tentu",
+                            "Matriks",
+                            "Limit Fungsi"
+                        ],
+                        correct: 1,
+                        formula: "L = ∫ f(x) dx",
+                        explanation: "Integral Tentu adalah alat matematika untuk menghitung <b>luas area</b> di bawah kurva fungsi yang tidak beraturan.",
+                        money: 450000
+                    }
+                ]
+            }
+        };
+
+        // --- GAME LOGIC (UNCHANGED MOSTLY, ADDED IMAGE HANDLER) ---
+        let currentMode = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let activeQuestions = [];
+        let studentName = '';
+        let teacherName = '';
+
+        const startScreen = document.getElementById('start-screen');
+        const gameUI = document.getElementById('game-ui');
+        const resultScreen = document.getElementById('result-screen');
+        const inputStudent = document.getElementById('input-student');
+        const inputTeacher = document.getElementById('input-teacher');
+        const inputError = document.getElementById('input-error');
+        const resultStudentEl = document.getElementById('result-student');
+        const finalScoreEl = document.getElementById('final-score');
+        const ratingEl = document.getElementById('final-rating');
+        const msgEl = document.getElementById('result-message');
+        const btnDownload = document.getElementById('btn-download');
+
+        function tryStartGame(mode) {
+            const sName = inputStudent.value.trim();
+            const tName = inputTeacher.value.trim();
+
+            if (!sName || !tName) {
+                inputError.classList.remove('hidden');
+                return;
+            }
+
+            studentName = sName;
+            teacherName = tName;
+            inputError.classList.add('hidden');
+            startGame(mode);
+        }
+
+        function startGame(mode) {
+            currentMode = mode;
+            currentQuestionIndex = 0;
+            score = 0;
+            activeQuestions = gameData[mode].questions;
+            
+            document.getElementById('business-name').innerText = gameData[mode].businessName;
+            
+            const avatar = document.getElementById('avatar-icon');
+            avatar.className = `w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl shadow-inner ${gameData[mode].avatarBg}`;
+            avatar.innerHTML = `<i class="fas ${gameData[mode].icon}"></i>`;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            gameUI.classList.remove('hidden');
+            
+            loadQuestion();
+            updateScoreUI();
+        }
+
+        function goHome() {
+            gameUI.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            score = 0;
+        }
+
+        function updateScoreUI() {
+            document.getElementById('score-display').innerText = "Rp " + score.toLocaleString('id-ID');
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= activeQuestions.length) {
+                endGame();
+                return;
+            }
+
+            const q = activeQuestions[currentQuestionIndex];
+            
+            // Set Text
+            document.getElementById('scenario-text').innerHTML = q.scenario;
+            const badge = document.getElementById('aspect-badge');
+            badge.innerText = q.aspect;
+            
+            // Set Image
+            const imgEl = document.getElementById('scenario-image');
+            imgEl.src = q.imgUrl;
+
+            // Color badge
+            if(currentMode === 'faseE') {
+                badge.className = "px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-lime-100 text-lime-700 border border-lime-200";
+            } else {
+                badge.className = "px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 border border-indigo-200";
+            }
+
+            document.getElementById('question-counter').innerText = `${currentQuestionIndex + 1}/${activeQuestions.length}`;
+            
+            const progress = ((currentQuestionIndex) / activeQuestions.length) * 100;
+            const pBar = document.getElementById('progress-bar');
+            pBar.style.width = `${progress}%`;
+            pBar.className = `h-2 rounded-full transition-all duration-500 ${currentMode === 'faseE' ? 'bg-lime-600' : 'bg-indigo-600'}`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 bg-white hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 font-medium text-slate-700 shadow-sm text-sm md:text-base flex items-center";
+                const letter = String.fromCharCode(65 + index);
+                btn.innerHTML = `<span class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold mr-3 text-xs border border-slate-200">${letter}</span> ${opt}`;
+                btn.onclick = () => checkAnswer(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = activeQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+            showFeedback(isCorrect, q.explanation, q.money, q.formula);
+        }
+
+        function showFeedback(isCorrect, text, moneyReward, formula) {
+            const modal = document.getElementById('feedback-modal');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const exp = document.getElementById('feedback-explanation');
+            const formEl = document.getElementById('feedback-formula');
+            
+            modal.classList.remove('hidden');
+            formEl.innerText = formula || "-"; // Show formula
+
+            if (isCorrect) {
+                score += moneyReward;
+                updateScoreUI();
+                icon.innerHTML = '<i class="fas fa-check"></i>';
+                icon.className = "w-20 h-20 rounded-full mx-auto -mt-16 mb-4 flex items-center justify-center border-4 border-white shadow-lg text-4xl bg-green-500 text-white";
+                title.innerText = "Jawaban Tepat!";
+                title.className = "text-2xl font-bold mb-2 text-green-600";
+                exp.innerHTML = `<span class="text-green-600 font-bold block mb-2 text-lg">+ Rp ${moneyReward.toLocaleString('id-ID')}</span>${text}`;
+            } else {
+                icon.innerHTML = '<i class="fas fa-times"></i>';
+                icon.className = "w-20 h-20 rounded-full mx-auto -mt-16 mb-4 flex items-center justify-center border-4 border-white shadow-lg text-4xl bg-red-500 text-white";
+                title.innerText = "Kurang Tepat";
+                title.className = "text-2xl font-bold mb-2 text-red-600";
+                exp.innerText = text;
+            }
+        }
+
+        function nextQuestion() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function endGame() {
+            gameUI.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            
+            resultStudentEl.innerText = studentName;
+            finalScoreEl.innerText = "Rp " + score.toLocaleString('id-ID');
+            
+            let threshold = currentMode === 'faseE' ? 800000 : 1200000;
+            
+            if (score > threshold) {
+                ratingEl.innerHTML = "<span class='text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200'>SANGAT KOMPETEN</span>";
+                msgEl.innerText = "Luar biasa! Analisis matematikamu sangat tajam. Bisnis untung besar.";
+                btnDownload.classList.remove('hidden');
+            } else if (score > threshold * 0.6) {
+                ratingEl.innerHTML = "<span class='text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200'>KOMPETEN</span>";
+                msgEl.innerText = "Bagus! Kamu memahami konsep matematika bisnis dengan cukup baik.";
+                btnDownload.classList.remove('hidden');
+            } else {
+                ratingEl.innerHTML = "<span class='text-red-500 bg-red-50 px-3 py-1 rounded-full border border-red-200'>BELUM KOMPETEN</span>";
+                msgEl.innerText = "Perlu perbaikan. Coba pelajari lagi rumus dan penerapannya.";
+                btnDownload.classList.add('hidden');
+            }
+        }
+
+        function generateCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            const ctx = canvas.getContext('2d');
+            const date = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const primaryColor = currentMode === 'faseE' ? '#65a30d' : '#4f46e5'; 
+
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = primaryColor;
+            ctx.lineWidth = 15;
+            ctx.strokeRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(25, 25, canvas.width - 50, canvas.height - 50);
+
+            ctx.fillStyle = "#1e293b";
+            ctx.font = "bold 40px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("SERTIFIKAT KOMPETENSI", canvas.width / 2, 100);
+            
+            ctx.font = "bold 24px Arial";
+            ctx.fillStyle = primaryColor;
+            ctx.fillText("MATEMATIKA TERAPAN SMK", canvas.width / 2, 140);
+
+            ctx.beginPath();
+            ctx.moveTo(200, 160);
+            ctx.lineTo(600, 160);
+            ctx.strokeStyle = primaryColor;
+            ctx.stroke();
+
+            ctx.font = "italic 18px Arial";
+            ctx.fillStyle = "#64748b";
+            ctx.fillText("Diberikan sebagai tanda bukti kompetensi kepada:", canvas.width / 2, 210);
+
+            ctx.font = "bold 36px 'Courier New', monospace";
+            ctx.fillStyle = "#0f172a";
+            ctx.fillText(studentName, canvas.width / 2, 260);
+
+            ctx.font = "18px Arial";
+            ctx.fillStyle = "#64748b";
+            ctx.fillText("Telah menyelesaikan simulasi:", canvas.width / 2, 310);
+            
+            const modeName = currentMode === 'faseE' ? 'FASE E - BISNIS RINTISAN (KELAS X)' : 'FASE F - KONSULTAN TEKNIK (KELAS XI-XII)';
+            ctx.font = "bold 20px Arial";
+            ctx.fillStyle = primaryColor;
+            ctx.fillText(modeName, canvas.width / 2, 340);
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(250, 380, 300, 80);
+            ctx.strokeStyle = primaryColor;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(250, 380, 300, 80);
+
+            ctx.font = "bold 16px Arial";
+            ctx.fillStyle = "#64748b";
+            ctx.fillText("NILAI AKHIR (PROFIT)", canvas.width / 2, 405);
+            ctx.font = "bold 28px 'Courier New', monospace";
+            ctx.fillStyle = "#15803d";
+            ctx.fillText("Rp " + score.toLocaleString('id-ID'), canvas.width / 2, 440);
+
+            ctx.font = "16px Arial";
+            ctx.fillStyle = "#333";
+            ctx.textAlign = "left";
+            ctx.fillText(`Disahkan: ${date}`, 50, 500);
+            
+            ctx.textAlign = "center";
+            ctx.fillText("Guru Pengampu,", 600, 500);
+            ctx.font = "bold 18px Arial";
+            ctx.fillText(teacherName, 600, 560);
+            
+            ctx.beginPath();
+            ctx.moveTo(530, 565);
+            ctx.lineTo(670, 565);
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            const link = document.createElement('a');
+            link.download = `Sertifikat_Math_${currentMode}_${studentName.replace(/\s/g, '_')}.jpg`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
